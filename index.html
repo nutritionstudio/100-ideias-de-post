@@ -77,13 +77,20 @@ h1 em{font-style:italic;color:var(--butter-200)}
 .obs{border-radius:10px;padding:24px 28px}
 .obs p{margin:0;font-size:1.0625rem;line-height:1.65}
 
+/* convite do bônus por e-mail */
+.convite{margin:32px 0 0;padding:28px;background:var(--rosa-100);border:2px solid var(--rosa-600);border-radius:10px;display:grid;gap:20px}
+.convite h3{font-weight:500;font-size:clamp(1.625rem,1.3rem + 1.2vw,2.125rem);line-height:1.15;margin:0 0 8px;color:var(--rosa-800)}
+.convite h3 em{color:var(--rosa-600)}
+.convite p{margin:0;font-size:1.0625rem;line-height:1.55;color:var(--espresso-900);max-width:36rem}
+.convite .botao-convite{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:10px;background:var(--rosa-600);color:#fff;font:500 1rem/1.2 var(--fonte-texto);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;text-align:center;transition:background 150ms var(--mola)}
+.convite .botao-convite:hover{background:var(--rosa-800)}
+.convite .botao-convite{justify-self:start}
+@media (max-width:720px){.convite{padding:24px 20px}.convite .botao-convite{width:100%}}
+
 /* abas */
 .abas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}
 .aba{font:500 clamp(1.25rem,1rem + 1vw,1.75rem)/1.15 var(--fonte-titulo);min-height:76px;padding:12px 20px;border:2px solid var(--espresso-900);border-radius:10px;background:var(--fundo-3);color:var(--espresso-900);cursor:pointer;transition:background 150ms var(--mola)}
 .aba[aria-selected=true]{background:var(--espresso-900);color:var(--butter-200)}
-#t-bonus{border-color:var(--rosa-600);color:var(--rosa-800);background:var(--rosa-100)}
-#t-bonus[aria-selected=true]{background:var(--rosa-600);color:#fff}
-.aba .bonus{font-style:italic}
 
 /* ferramentas */
 .ferr{position:sticky;top:0;z-index:5;background:var(--fundo);border-bottom:1px solid var(--linha);padding:14px 0}
@@ -149,11 +156,6 @@ dialog h3{font-weight:500;font-size:1.625rem;line-height:1.2;margin:0 0 16px}
 .vazio{text-align:center;color:var(--tinta-2);padding:48px 0}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:none;box-shadow:0 0 0 2px var(--fundo),0 0 0 4px var(--espresso-900)}
 
-/* bônus */
-.bonus-topo{padding:16px 0 8px}
-.bonus-topo h2{font-size:clamp(2rem,1.5rem + 2vw,3rem);line-height:1.1}
-.bonus-topo h2 em{color:var(--acento)}
-.bonus-topo p{color:var(--tinta-2);max-width:38rem;margin:8px 0 24px}
 .titulo{display:grid;grid-template-columns:48px 1fr auto;gap:12px 16px;align-items:start;padding:20px 0;border-bottom:1px solid var(--linha)}
 .titulo:first-of-type{border-top:1px solid var(--linha)}
 .titulo .n{font:500 2rem/1 var(--fonte-titulo);color:var(--acento)}
@@ -221,20 +223,26 @@ footer .botao{background:var(--butter-200);color:var(--espresso-950)}
       <li><span class="n">2</span><div><b>O gancho é o começo.</b><span>Ele vai na capa do carrossel ou na primeira frase do reels. O que está marcado você troca pelo seu.</span></div></li>
       <li><span class="n">3</span><div><b>Leia a ideia por trás e as abordagens.</b><span>A ideia por trás diz o que o post quer que a sua cliente entenda ou sinta. Se o post cumprir isso, ele funcionou. Ela é um ponto de partida: se outro contexto fizer mais sentido pra você, crie o seu.</span><span>As abordagens são caminhos do que falar. Não precisa usar todas no mesmo post.</span></div></li>
       <li><span class="n">4</span><div><b>Marque o que já usou.</b><span>O que você marca fica salvo neste material, no aparelho em que você estiver usando.</span></div></li>
-      <li><span class="n">5</span><div><span class="selo">Presente</span><b>Bônus: ganchos extras pra você usar.</b><span>De presente, separei mais algumas opções de gancho pra você usar nas suas próprias ideias. Estão na última aba.</span></div></li>
     </ol>
     <aside class="obs" aria-label="Antes de começar">
       <b>Antes de começar</b>
       <p>As ideias são ponto de partida, não roteiro. Mude as palavras, a ordem, o formato, o que precisar. O formato que aparece em cada ideia (carrossel, reels) também é só uma sugestão: você pode postar como preferir, em carrossel, reels ou stories. Onde a ideia pede um caso, um depoimento ou um número, use só o que aconteceu de verdade, com a autorização da cliente. A melhor versão de cada post é a que soa como você.</p>
     </aside>
-    <div class="abas" role="tablist" aria-label="Partes do material">
-      <button class="aba" role="tab" id="t-ideias" aria-controls="p-ideias" aria-selected="true">As 100 ideias</button>
-      <button class="aba" role="tab" id="t-bonus" aria-controls="p-bonus" aria-selected="false"><span class="bonus">Bônus:</span> ganchos extras</button>
-    </div>
+    <!-- CONVITE DO BÔNUS: o href do botão vira o link do formulário do MailerLite. Não subir com "#". -->
+    <!-- convite escondido até ter o formulário do MailerLite
+    <aside class="convite" aria-label="Receber o bônus por e-mail">
+      <div>
+        <span class="selo">Presente</span>
+        <h3>Quer mais <em>18 ganchos</em>?</h3>
+        <p>Clique abaixo e eu te mando de presente 18 modelos de gancho extras pra completar com temas do seu nicho.</p>
+      </div>
+      <a class="botao-convite" href="#{{FORMULARIO_MAILERLITE}}">Quero os 18 ganchos extras</a>
+    </aside>
+    -->
   </div>
 </section>
 
-<div id="p-ideias" role="tabpanel" aria-labelledby="t-ideias">
+<div id="p-ideias">
   <div class="ferr">
     <div class="wrap largo">
       <div class="linha" id="cf" role="group" aria-label="Filtrar por categoria"></div>
@@ -251,17 +259,6 @@ footer .botao{background:var(--butter-200);color:var(--espresso-950)}
   <div class="det-top"><span class="num" id="det-n"></span><button type="button" class="fecha" id="det-x" aria-label="Fechar">✕</button></div>
   <div id="det-c"></div>
 </dialog>
-
-<div id="p-bonus" role="tabpanel" aria-labelledby="t-bonus" hidden>
-  <main class="wrap">
-    <div class="bonus-topo">
-      <p class="rotulo" style="color:var(--acento-texto)">Bônus</p>
-      <h2>Ganchos <em>extras</em> pra você usar</h2>
-      <p>De presente, mais algumas opções de gancho. Cada modelo tem a lacuna aberta. Complete com as palavras que a sua cliente usa: o melhor título quase sempre está numa frase que ela já te disse.</p>
-    </div>
-    <div id="titulos"></div>
-  </main>
-</div>
 
 <footer>
   <div class="wrap sobre">
@@ -1582,26 +1579,6 @@ const D=[
 "p": ""
 }
 ];
-const TITULOS=[
-["É por isso que você não ___","Complete com algo que a pessoa quer muito conquistar e explique o que está impedindo."],
-["O que ninguém te conta sobre ___","Revele o ouro sobre algo do seu nicho que o público busca muito."],
-["X passos para você fazer / conquistar / ganhar ___","Mostre um passo a passo prático para algo que a sua cliente deseja alcançar."],
-["Como fazer ___ em X ___","Complete com algo que a pessoa deseja conquistar e um tempo ou um número de passos para isso."],
-["É isso que acontece quando você ___","Revele um erro, ou algo que o seu público precisa conquistar, e o que vem depois."],
-["Tudo que você precisa saber sobre ___","Mostre algo sobre o que o seu público tem muita curiosidade."],
-["Tudo que você precisa saber antes de ___","Revele o que a pessoa precisa saber antes de tomar uma decisão ou uma atitude."],
-["X coisas que todo mundo que quer ___ deveria saber","Complete com algo que a sua audiência quer muito."],
-["O que ___ pode te ensinar sobre ___","Ótimo pra fazer analogias com o que está acontecendo agora, com a cultura pop, e aproveitar o momento."],
-["Os melhores apps / sites para ___","Dê dicas de apps relacionados ao seu nicho e que sejam úteis pra sua audiência."],
-["O guia completo para ___","Liste o caminho das pedras pra resolver um pequeno problema da sua audiência."],
-["X erros que você comete quando ___","Revele alguns erros que a sua audiência pode estar cometendo."],
-["5 erros que eu cometi quando ___ e você não deve fazer","Gera conexão ao mostrar a sua vulnerabilidade e, ao mesmo tempo, autoridade: você identificou esses erros e ajuda outras pessoas a não cometerem."],
-["Fazer ___ me ajudou a atingir ___","Mostre um marco seu e ajude a sua audiência a fazer o mesmo. Só com algo que aconteceu de verdade."],
-["Como sair de ___ e ___ em ___","Faça o seu público visualizar como sair de uma situação em que está insatisfeito para algo que quer, em um determinado tempo."],
-["O que eu descobri quando ___","Reforça a sua autoridade e a sua experiência."],
-["Como dominar ___ para ___","Cite um medo que a sua audiência precisa enfrentar pra conquistar algo que deseja."],
-["Cronograma completo para ___","Passe uma receita de bolo pra sua audiência."]
-];
 const CATS=["Alcance","Confiança","Conexão","Convite"],FMTS=["Carrossel","Reels","Stories","Post"];
 const KEY="ns100pt_usadas";let used={};
 try{used=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){used={}}
@@ -1673,20 +1650,8 @@ $("det-x").onclick=()=>$("det").close();
 $("det").addEventListener("click",e=>{if(e.target===e.currentTarget)$("det").close()});
 render();
 
-const tb=$("titulos");
-TITULOS.forEach(([t,e],i)=>{
-  const r=el("div","titulo");r.appendChild(el("span","n",String(i+1).padStart(2,"0")));
-  const tx=el("div");const h=el("h3");
-  t.split(/(___)/).forEach(p=>{if(!p)return;h.appendChild(p==="___"?el("span","branco","\u00a0"):document.createTextNode(p))});
-  tx.appendChild(h);tx.appendChild(el("p",null,e));r.appendChild(tx);
-  r.appendChild(botaoCopia(t,"Copiar"));tb.appendChild(r);
-});
 
 document.querySelectorAll(".vira").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true"));
-/* abas */
-const abas=[["t-ideias","p-ideias"],["t-bonus","p-bonus"]];
-function abre(id){abas.forEach(([t,p])=>{$(t).setAttribute("aria-selected",t===id);$(p).hidden=t!==id})}
-abas.forEach(([t])=>$(t).onclick=()=>{abre(t);$(t).scrollIntoView({block:"start",behavior:"smooth"})});
 </script>
 </body>
 </html>
